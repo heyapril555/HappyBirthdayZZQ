@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍃 风之祝福 - 流浪者庆生专题 · 第一卷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Noto+Serif+SC:wght@300;400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== 原有全局变量 & 重置 ===== */
+        :root {
+            --wind-cyan: #7EC8C8;
+            --wind-light: #B8E8E8;
+            --wind-pale: #D4F0F0;
+            --wind-deep: #4A8A8A;
+            --gold: #C9A96E;
+            --paper: #F5F0E8;
+            --ink: #3D3226;
+            --wood-dark: #5e3a1c;
+            --wood-light: #8b5a2b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', serif;
+            background: #0d1a1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+            letter-spacing: 0.06em;
+            line-height: 1.8;
+        }
+
+        /* ===== 背景图层 ===== */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: brightness(0.75) saturate(0.9);
+        }
+
+        /* ===== 彩带 & 风粒子 ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: confettiFall var(--cf-dur) linear infinite;
+            animation-delay: var(--cf-delay);
+            opacity: 0;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-5vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(108vh) translateX(var(--cf-drift)) rotate(var(--cf-spin));
+                opacity: 0;
+            }
+        }
+
+        .wind-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            width: 3px;
+            height: 3px;
+            background: rgba(184, 232, 232, 0.7);
+            border-radius: 50%;
+            box-shadow: 0 0 8px 3px rgba(184, 232, 232, 0.4);
+            animation: windFlow var(--wp-dur) linear infinite;
+            animation-delay: var(--wp-delay);
+        }
+        @keyframes windFlow {
+            0% {
+                transform: translateX(-5vw) translateY(var(--wp-y));
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateX(105vw) translateY(calc(var(--wp-y) + var(--wp-wave)));
+                opacity: 0;
+            }
+        }
+
+        /* ===== 主内容 ===== */
+        .main-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            letter-spacing: 0.07em;
+        }
+
+        /* ===== 顶部边框条 ===== */
+        .top-border-bar {
+            width: 100%;
+            height: 14px;
+            background: linear-gradient(90deg,
+                    transparent 0%, #7EC8C8 5%, #B8E8E8 15%, #D4F0F0 25%,
+                    #7EC8C8 40%, #C9A96E 50%, #7EC8C8 60%,
+                    #D4F0F0 75%, #B8E8E8 85%, #7EC8C8 95%, transparent 100%);
+            border-radius: 7px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(126, 200, 200, 0.5), 0 0 40px rgba(126, 200, 200, 0.2);
+            animation: borderShimmer 3s ease-in-out infinite;
+        }
+        @keyframes borderShimmer {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(126, 200, 200, 0.5), 0 0 40px rgba(126, 200, 200, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(200, 220, 180, 0.7), 0 0 60px rgba(160, 210, 180, 0.35);
+            }
+        }
+
+        /* ===== 标题 ===== */
+        .section-title {
+            text-align: center;
+            font-family: 'Great Vibes', 'Tangerine', cursive;
+            font-size: 3.8rem;
+            color: #D4F0F0;
+            text-shadow: 0 0 30px rgba(184, 232, 232, 0.6);
+            margin: 16px 0 8px;
+            letter-spacing: 0.1em;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #C9A96E;
+            font-size: 1.2rem;
+            letter-spacing: 0.35em;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        /* ===== 祝福语显示区 ===== */
+        .blessing-display {
+            text-align: center;
+            padding: 18px 28px;
+            margin: 20px 0 30px;
+            background: rgba(30, 50, 50, 0.35);
+            border-radius: 16px;
+            border: 1px solid rgba(126, 200, 200, 0.4);
+            backdrop-filter: blur(6px);
+            letter-spacing: 0.08em;
+        }
+        .blessing-text {
+            font-size: 1.3rem;
+            color: #E8F4F4;
+            line-height: 2;
+            letter-spacing: 0.08em;
+            font-weight: 300;
+        }
+
+        /* ===== 音频控制按钮 ===== */
+        .audio-mini-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 10px 0 20px;
+        }
+        .audio-mini-btn {
+            background: rgba(126, 200, 200, 0.2);
+            border: 1px solid rgba(126, 200, 200, 0.5);
+            color: #B8E8E8;
+            padding: 8px 22px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            font-family: 'Noto Serif SC', serif;
+            backdrop-filter: blur(4px);
+        }
+        .audio-mini-btn:hover {
+            background: rgba(126, 200, 200, 0.4);
+            border-color: #B8E8E8;
+            box-shadow: 0 0 16px rgba(126, 200, 200, 0.5);
+        }
+        .audio-mini-btn.playing {
+            background: rgba(200, 160, 100, 0.4);
+            border-color: #C9A96E;
+            animation: pulse-btn 1s ease-in-out infinite;
+        }
+        @keyframes pulse-btn {
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(200, 160, 100, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(200, 160, 100, 0.8);
+            }
+        }
+
+        /* ===== 轮播图 ===== */
+        .carousel-section {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1338 / 1672;
+            margin: 24px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(126, 200, 200, 0.5);
+            background: #111;
+        }
+        .carousel-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.8s ease-in-out;
+            opacity: 0;
+            z-index: 1;
+        }
+        .carousel-img.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(126, 200, 200, 0.35);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .carousel-dot.active {
+            background: #B8E8E8;
+            box-shadow: 0 0 12px rgba(184, 232, 232, 0.8);
+            transform: scale(1.3);
+        }
+
+        /* ===== 羊皮纸卷轴信纸 ===== */
+        .letter-wrapper {
+            max-width: 650px;
+            margin: 30px auto;
+            perspective: 1200px;
+            cursor: pointer;
+            position: relative;
+        }
+        .scroll-container {
+            position: relative;
+            background: #d7c29e;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(255, 255, 240, 0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(200, 180, 140, 0.3) 0%, transparent 60%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(160, 130, 80, 0.15) 2px, rgba(160, 130, 80, 0.15) 4px);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            max-height: 80px;
+            overflow: hidden;
+            border: 2px solid #b39264;
+            transform-origin: top center;
+            transform: rotateX(2deg);
+        }
+        .scroll-container.expanded {
+            max-height: 750px;
+            padding: 30px 36px 50px;
+            transform: rotateX(0deg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.25);
+            border-color: #c9a87c;
+        }
+        .scroll-rod {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(180deg, #8b5a2b 0%, #5e3a1c 40%, #4a2c14 60%, #8b5a2b 100%);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 3px rgba(255, 255, 200, 0.3);
+            z-index: 3;
+            transition: all 0.6s;
+        }
+        .scroll-rod.top {
+            top: -12px;
+        }
+        .scroll-rod.bottom {
+            bottom: -12px;
+        }
+        .scroll-rod::before,
+        .scroll-rod::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 32px;
+            background: linear-gradient(180deg, #c9a96e, #8b6914);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            z-index: 4;
+        }
+        .scroll-rod::before {
+            left: -6px;
+        }
+        .scroll-rod::after {
+            right: -6px;
+        }
+        .letter-tease {
+            text-align: center;
+            padding: 28px 20px;
+            font-family: 'Great Vibes', 'Tangerine', cursive;
+            font-size: 2.2rem;
+            color: #4a3828;
+            letter-spacing: 0.1em;
+            transition: opacity 0.4s;
+            position: relative;
+            z-index: 2;
+        }
+        .scroll-container.expanded .letter-tease {
+            opacity: 0;
+            height: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .letter-content {
+            opacity: 0;
+            transition: opacity 0.6s ease-out 0.3s;
+            font-size: 1.15rem;
+            line-height: 2.2;
+            letter-spacing: 0.08em;
+            color: #3D3226;
+            white-space: pre-line;
+            padding: 10px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .scroll-container.expanded .letter-content {
+            opacity: 1;
+        }
+        .letter-signature {
+            opacity: 0;
+            transition: opacity 0.6s ease-out 0.5s;
+            text-align: right;
+            margin-top: 28px;
+            font-family: 'Tangerine', 'Great Vibes', 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #4A3020;
+            letter-spacing: 0.06em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            transform: rotate(-3deg);
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+        }
+        .scroll-container.expanded .letter-signature {
+            opacity: 1;
+        }
+        .scroll-container::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-out 0.4s;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(180, 160, 130, 0.2) 31px,
+                    rgba(180, 160, 130, 0.2) 32px);
+            z-index: 1;
+        }
+        .scroll-container.expanded::after {
+            opacity: 1;
+        }
+
+        /* ===== 留言板 ===== */
+        .message-board {
+            max-width: 650px;
+            margin: 30px auto;
+            background: rgba(20, 35, 35, 0.55);
+            border-radius: 16px;
+            padding: 22px 26px;
+            border: 2px solid rgba(126, 200, 200, 0.4);
+            backdrop-filter: blur(6px);
+            letter-spacing: 0.06em;
+        }
+        .message-board h4 {
+            font-family: 'Great Vibes', 'Tangerine', cursive;
+            font-size: 2.2rem;
+            color: #D4F0F0;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: 0.1em;
+        }
+        .message-board textarea {
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(184, 232, 232, 0.4);
+            border-radius: 10px;
+            color: #e0e0e0;
+            padding: 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        .message-board textarea:focus {
+            outline: none;
+            border-color: #B8E8E8;
+            box-shadow: 0 0 12px rgba(184, 232, 232, 0.3);
+        }
+        .message-board .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .message-board button {
+            padding: 10px 24px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            transition: all 0.3s;
+            border: 1px solid rgba(126, 200, 200, 0.5);
+            background: rgba(126, 200, 200, 0.2);
+            color: #D4F0F0;
+        }
+        .message-board button:hover {
+            background: rgba(126, 200, 200, 0.4);
+            box-shadow: 0 0 16px rgba(126, 200, 200, 0.5);
+        }
+        .btn-export {
+            background: rgba(200, 160, 100, 0.2);
+            border-color: rgba(200, 160, 100, 0.5);
+            color: #E0C78A;
+        }
+        .messages-display {
+            margin-top: 18px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .message-item {
+            font-size: 0.85rem;
+            color: #9AB8B8;
+            padding: 6px 0;
+            border-bottom: 1px dotted rgba(126, 200, 200, 0.2);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .message-item .msg-time {
+            color: #6A9090;
+            font-size: 0.75rem;
+            margin-right: 8px;
+        }
+
+        /* ===== 底部边框条 ===== */
+        .bottom-border-bar {
+            width: 100%;
+            height: 14px;
+            background: linear-gradient(90deg,
+                    transparent 0%, #C9A96E 5%, #D4A85C 15%, #C9A96E 25%,
+                    #7EC8C8 40%, #B8E8E8 50%, #7EC8C8 60%,
+                    #C9A96E 75%, #D4A85C 85%, #C9A96E 95%, transparent 100%);
+            border-radius: 7px;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(200, 170, 110, 0.5), 0 0 40px rgba(200, 170, 110, 0.2);
+            animation: borderShimmer2 3s ease-in-out infinite;
+        }
+        @keyframes borderShimmer2 {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(200, 170, 110, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(220, 190, 140, 0.7);
+            }
+        }
+
+        /* ===== 返回链接 ===== */
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+        }
+        .back-link a {
+            color: #7EC8C8;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        .back-link a:hover {
+            color: #B8E8E8;
+            text-shadow: 0 0 12px rgba(184, 232, 232, 0.6);
+        }
+
+        /* ================================================================
+                   ⭐ 新增：BGM 右下角控制按钮
+                   ================================================================ */
+        .bgm-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: rgba(20, 40, 40, 0.70);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(126, 200, 200, 0.55);
+            color: #C9E8E8;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(126, 200, 200, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            font-family: 'Noto Serif SC', serif;
+            line-height: 1;
+        }
+        .bgm-control:hover {
+            transform: scale(1.10);
+            border-color: #B8E8E8;
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.6), 0 0 48px rgba(126, 200, 200, 0.30);
+        }
+        /* 播放状态（亮金色边框） */
+        .bgm-control.playing {
+            border-color: #C9A96E;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5), 0 0 40px rgba(200, 170, 110, 0.25);
+        }
+        .bgm-control.playing:hover {
+            border-color: #E0C78A;
+            box-shadow: 0 4px 36px rgba(0, 0, 0, 0.6), 0 0 60px rgba(200, 170, 110, 0.35);
+        }
+        /* 按钮上的小提示（悬浮时显示） */
+        .bgm-control .tooltip {
+            position: absolute;
+            bottom: 68px;
+            right: 0;
+            background: rgba(10, 25, 25, 0.85);
+            backdrop-filter: blur(6px);
+            color: #B8E8E8;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            border: 1px solid rgba(126, 200, 200, 0.2);
+            letter-spacing: 0.04em;
+        }
+        .bgm-control:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .carousel-section {
+                max-width: 90vw;
+            }
+            .scroll-container.expanded {
+                padding: 20px 18px 36px;
+            }
+            .letter-signature {
+                font-size: 2.2rem;
+            }
+            .bgm-control {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .bgm-control .tooltip {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .bgm-control {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 背景图层 ===== -->
+    <div class="bg-layer">
+        <img src="images/bg-birthday1.jpg" alt="背景"
+        onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(180deg, #0d2a2a 0%, #1a3a3a 40%, #0d2a2a 100%)';" />
+    </div>
+
+    <!-- ===== 彩带 ===== -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    <!-- ===== 风粒子 ===== -->
+    <div id="windParticlesContainer"></div>
+
+    <!-- ===== 主内容 ===== -->
+    <div class="main-content">
+        <div class="top-border-bar"></div>
+
+        <h1 class="section-title">🍃 风之祝福 🎂</h1>
+        <p class="section-subtitle">— 朱梓琪 · 生日快乐 —</p>
+
+        <div class="blessing-display">
+            <p class="blessing-text" id="blessingText">
+                ✨ 愿风指引你的方向，愿星辰照亮你的旅途。<br />
+                在这特别的日子里，将最真挚的祝福献给你——<br />
+                朱梓琪，生日快乐！🎉
+            </p>
+        </div>
+
+        <div class="audio-mini-controls">
+            <button class="audio-mini-btn" id="btnShortAudio" title="短祝福（音量已最大）">🎵 短祝福</button>
+            <button class="audio-mini-btn" id="btnLongAudio" title="长祝福（信纸展开后播放）">🎶 长祝福</button>
+        </div>
+
+        <!-- ===== 轮播图 ===== -->
+        <div class="carousel-section" id="carousel1">
+            <img class="carousel-img active" src="images/slide1-1.jpg" alt="轮播图" id="carouselImgA" />
+            <img class="carousel-img" src="" alt="轮播图" id="carouselImgB" />
+        </div>
+        <div class="carousel-dots" id="carouselDots1"></div>
+
+        <!-- ===== 羊皮纸卷轴信纸 ===== -->
+        <div class="letter-wrapper" id="letterWrapper">
+            <div class="scroll-container" id="scrollContainer">
+                <div class="scroll-rod top"></div>
+                <div class="scroll-rod bottom"></div>
+                <div class="letter-tease">📜 点击展开羊皮卷 📜</div>
+                <div class="letter-content" id="letterContent">
+                    哼，这不是大名鼎鼎的阿列克琳嘛。看你这幅样子，又忘了今天是什么日子了吧？
+                    ——生日快乐，同窗。虽然你总表现得像个冷淡的实验品，但确实比大多数活物都要顺眼些。
+                    既然风神心血来潮造了你，又让你碰巧遇见我——这世界总算还保留了点值得容忍的理由。
+                    多余的话不必说，我只是来提醒你…你存在的每一天都足够让这片土地的神明感到骄傲。
+                    别露出那种表情，我可不是在夸你。只是…嗯，既然命运让我们一同逃离愚人众的阴影，那至少今天，允许你为这份自由感到高兴吧。
+                    虽然…我偶尔也希望你能更放松一些，还有，其实我…
+                    算了，剩下的以后慢慢说。生日快乐，阿列克琳。
+                    🎂✨
+                </div>
+                <div class="letter-signature">Scaramouche</div>
+            </div>
+        </div>
+
+        <!-- ===== 留言板 ===== -->
+        <div class="message-board">
+            <h4>✍ 手写留言板</h4>
+            <textarea id="msgInput" placeholder="写下你的生日祝福..."></textarea>
+            <div class="btn-row">
+                <button id="btnSubmit">💌 提交留言</button>
+                <button class="btn-export" id="btnExport">📥 导出留言JSON</button>
+                <button class="btn-export" id="btnClearMsgs" style="border-color:rgba(220,140,140,0.5);color:#e0a0a0;">🗑 清空留言</button>
+            </div>
+            <div class="messages-display" id="messagesDisplay"></div>
+        </div>
+
+        <div class="bottom-border-bar"></div>
+
+        <div class="back-link">
+            <a href="index.html">🏠 返回主页</a> &nbsp;|&nbsp;
+            <a href="birthday2.html">🌟 前往第二卷</a>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    ⭐ 原有音频（短祝福 / 长祝福）
+    ============================================================ -->
+    <audio id="audioShort" preload="auto" src="audio/short-blessing.wav"></audio>
+    <audio id="audioLong" preload="auto" src="audio/long-blessing.wav"></audio>
+
+    <!-- ============================================================
+    ⭐ 新增：BGM 背景音乐（循环播放）
+    将你的 BGM 文件放在 audio/bgm.mp3，或修改下方 src 路径
+    ============================================================ -->
+    <audio id="bgmAudio" preload="auto" loop src="audio/bgm.mp3"></audio>
+
+    <!-- ============================================================
+    ⭐ 新增：BGM 右下角控制按钮
+    ============================================================ -->
+    <button class="bgm-control" id="bgmControl" title="背景音乐控制">
+        <span id="bgmIcon">▶</span>
+        <span class="tooltip" id="bgmTooltip">点击播放 BGM</span>
+    </button>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ============ DOM 引用 ============
+            const audioShort = document.getElementById('audioShort');
+            const audioLong = document.getElementById('audioLong');
+            const btnShortAudio = document.getElementById('btnShortAudio');
+            const btnLongAudio = document.getElementById('btnLongAudio');
+            const scrollContainer = document.getElementById('scrollContainer');
+            const letterWrapper = document.getElementById('letterWrapper');
+            const carouselImgA = document.getElementById('carouselImgA');
+            const carouselImgB = document.getElementById('carouselImgB');
+            const carouselDots = document.getElementById('carouselDots1');
+            const msgInput = document.getElementById('msgInput');
+            const messagesDisplay = document.getElementById('messagesDisplay');
+            const confettiContainer = document.getElementById('confettiContainer');
+            const windParticlesContainer = document.getElementById('windParticlesContainer');
+
+            // ---------- BGM 新增 ----------
+            const bgmAudio = document.getElementById('bgmAudio');
+            const bgmControl = document.getElementById('bgmControl');
+            const bgmIcon = document.getElementById('bgmIcon');
+            const bgmTooltip = document.getElementById('bgmTooltip');
+
+            // ============ 音量设置 ============
+            audioShort.volume = 1.0;
+            audioLong.volume = 1.0;
+            bgmAudio.volume = 0.35; // BGM 音量（0~1），建议 0.3~0.5 作为背景
+
+            // ============ 彩带 & 风粒子 ============
+            const confettiColors = ['#7EC8C8', '#B8E8E8', '#D4F0F0', '#C9A96E', '#E0C78A', '#F4C2C2'];
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 98 + '%';
+                c.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                c.style.setProperty('--cf-dur', (Math.random() * 6 + 7) + 's');
+                c.style.setProperty('--cf-delay', (Math.random() * 10) + 's');
+                c.style.setProperty('--cf-drift', (Math.random() * 150 - 75) + 'px');
+                c.style.setProperty('--cf-spin', (Math.random() * 1080 - 540) + 'deg');
+                confettiContainer.appendChild(c);
+            }
+            for (let i = 0; i < 30; i++) {
+                const wp = document.createElement('div');
+                wp.className = 'wind-particle';
+                wp.style.setProperty('--wp-dur', (Math.random() * 5 + 6) + 's');
+                wp.style.setProperty('--wp-delay', (Math.random() * 8) + 's');
+                wp.style.setProperty('--wp-y', (Math.random() * 90 + 5) + 'vh');
+                wp.style.setProperty('--wp-wave', (Math.random() * 80 - 40) + 'px');
+                windParticlesContainer.appendChild(wp);
+            }
+
+            // ============ 轮播图 ============
+            const galleryImages = [
+                'images/slide1-1.jpg',
+                'images/slide1-2.jpg',
+                'images/slide1-3.jpg',
+                'images/slide1-4.jpg',
+                'images/slide1-5.jpg',
+            ];
+            const totalSlides = galleryImages.length;
+            let currentIndex = 0;
+            let activeImg = carouselImgA;
+            let inactiveImg = carouselImgB;
+            let isTransitioning = false;
+            let carouselInterval;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => {
+                    if (i === currentIndex || isTransitioning) return;
+                    switchToSlide(i);
+                    resetCarouselInterval();
+                });
+                carouselDots.appendChild(dot);
+            }
+
+            function switchToSlide(targetIndex) {
+                if (targetIndex === currentIndex || isTransitioning) return;
+                isTransitioning = true;
+                const preloadImg = new Image();
+                preloadImg.src = galleryImages[targetIndex];
+                preloadImg.onload = () => performSwitch(targetIndex);
+                preloadImg.onerror = () => performSwitch(targetIndex);
+                setTimeout(() => {
+                    if (isTransitioning && currentIndex !== targetIndex) {
+                        performSwitch(targetIndex);
+                    }
+                }, 400);
+            }
+
+            function performSwitch(targetIndex) {
+                inactiveImg.src = galleryImages[targetIndex];
+                activeImg.classList.remove('active');
+                inactiveImg.classList.add('active');
+                const dots = carouselDots.querySelectorAll('.carousel-dot');
+                dots[currentIndex].classList.remove('active');
+                dots[targetIndex].classList.add('active');
+                [activeImg, inactiveImg] = [inactiveImg, activeImg];
+                currentIndex = targetIndex;
+                isTransitioning = false;
+            }
+
+            function nextSlide() {
+                if (isTransitioning) return;
+                const nextIndex = (currentIndex + 1) % totalSlides;
+                switchToSlide(nextIndex);
+            }
+
+            function resetCarouselInterval() {
+                clearInterval(carouselInterval);
+                carouselInterval = setInterval(nextSlide, 3000);
+            }
+            if (totalSlides > 1) {
+                inactiveImg.src = galleryImages[1];
+            }
+            resetCarouselInterval();
+
+            // ============ 羊皮纸卷轴 ============
+            let isExpanded = false;
+            letterWrapper.addEventListener('click', () => {
+                if (!isExpanded) {
+                    scrollContainer.classList.add('expanded');
+                    isExpanded = true;
+                    if (audioLong.src) {
+                        audioLong.currentTime = 0;
+                        audioLong.play().catch(() => {});
+                        btnLongAudio.classList.add('playing');
+                    }
+                } else {
+                    scrollContainer.classList.remove('expanded');
+                    isExpanded = false;
+                    audioLong.pause();
+                    btnLongAudio.classList.remove('playing');
+                }
+            });
+
+            // ============ 短祝福音频 ============
+            function playShortAudio() {
+                if (audioShort.src) {
+                    audioShort.currentTime = 0;
+                    audioShort.play().then(() => btnShortAudio.classList.add('playing')).catch(() => {});
+                }
+            }
+            let shortPlayed = false;
+            document.addEventListener('click', function firstInteract() {
+                if (!shortPlayed && audioShort.src) {
+                    shortPlayed = true;
+                    playShortAudio();
+                }
+            }, { once: false });
+            setTimeout(() => {
+                if (!shortPlayed && audioShort.src) {
+                    playShortAudio();
+                    shortPlayed = true;
+                }
+            }, 900);
+
+            btnShortAudio.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (audioShort.paused) playShortAudio();
+                else { audioShort.pause();
+                    btnShortAudio.classList.remove('playing'); }
+            });
+            btnLongAudio.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (audioLong.paused) {
+                    audioLong.currentTime = 0;
+                    audioLong.play().then(() => btnLongAudio.classList.add('playing')).catch(() => {});
+                } else {
+                    audioLong.pause();
+                    btnLongAudio.classList.remove('playing');
+                }
+            });
+
+            audioShort.addEventListener('ended', () => btnShortAudio.classList.remove('playing'));
+            audioLong.addEventListener('ended', () => btnLongAudio.classList.remove('playing'));
+            audioShort.addEventListener('pause', () => btnShortAudio.classList.remove('playing'));
+            audioLong.addEventListener('pause', () => btnLongAudio.classList.remove('playing'));
+
+            // ============ 留言板 ============
+            const STORAGE_KEY = 'scaramouche_birthday1_messages';
+
+            function loadMessages() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; }
+            }
+
+            function saveMessages(msgs) { localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs)); }
+
+            function renderMessages() {
+                const msgs = loadMessages();
+                if (!msgs.length) {
+                    messagesDisplay.innerHTML =
+                        '<p style="color:#5A7A7A;text-align:center;font-size:0.9rem;letter-spacing:0.06em;">还没有留言，快来写下祝福吧~ ✍</p>';
+                    return;
+                }
+                messagesDisplay.innerHTML = msgs.map(m =>
+                    `<div class="message-item"><span class="msg-time">${m.time}</span>${escapeHTML(m.text)}</div>`
+                ).join('');
+            }
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            document.getElementById('btnSubmit').addEventListener('click', () => {
+                const text = msgInput.value.trim();
+                if (!text) return alert('请输入留言内容~');
+                const msgs = loadMessages();
+                const now = new Date();
+                const timeStr =
+                    `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+                msgs.push({ text, time: timeStr });
+                saveMessages(msgs);
+                msgInput.value = '';
+                renderMessages();
+            });
+            document.getElementById('btnExport').addEventListener('click', () => {
+                const msgs = loadMessages();
+                const blob = new Blob([JSON.stringify(msgs, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'messages_birthday1.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                alert('留言已导出！文件可保存在 messages 文件夹中。');
+            });
+            document.getElementById('btnClearMsgs').addEventListener('click', () => {
+                if (confirm('确定清空所有留言吗？建议先导出备份。')) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    renderMessages();
+                }
+            });
+            renderMessages();
+
+            // ================================================================
+            // ⭐⭐⭐ 新增：BGM 自动播放 + 右下角控制按钮 ⭐⭐⭐
+            // ================================================================
+
+            let bgmReady = false; // 是否已成功开始播放
+            let bgmUserInteracted = false; // 用户是否已经与页面交互过
+
+            // ----- 更新按钮 UI -----
+            function updateBgmUI(playing) {
+                if (playing) {
+                    bgmControl.classList.add('playing');
+                    bgmIcon.textContent = '⏸';
+                    bgmTooltip.textContent = '暂停 BGM';
+                } else {
+                    bgmControl.classList.remove('playing');
+                    bgmIcon.textContent = '▶';
+                    bgmTooltip.textContent = '播放 BGM';
+                }
+            }
+
+            // ----- 尝试播放 BGM -----
+            function tryPlayBGM() {
+                if (bgmReady && !bgmAudio.paused) return; // 已经在播放
+                bgmAudio.play()
+                    .then(() => {
+                        bgmReady = true;
+                        updateBgmUI(true);
+                        console.log('🎵 BGM 已开始播放');
+                    })
+                    .catch((err) => {
+                        // 自动播放被阻止，或其它错误
+                        bgmReady = false;
+                        updateBgmUI(false);
+                        console.log('⏸ BGM 播放被阻止，等待用户交互', err.name);
+                    });
+            }
+
+            // ----- 暂停 BGM -----
+            function pauseBGM() {
+                bgmAudio.pause();
+                bgmReady = false;
+                updateBgmUI(false);
+            }
+
+            // ----- 切换播放/暂停 -----
+            function toggleBGM() {
+                if (bgmAudio.paused) {
+                    tryPlayBGM();
+                } else {
+                    pauseBGM();
+                }
+            }
+
+            // ===== 1. 页面加载后立即尝试播放（浏览器可能阻止） =====
+            // 延迟 300ms 让页面先渲染
+            setTimeout(() => {
+                tryPlayBGM();
+            }, 300);
+
+            // ===== 2. 用户首次点击 / 触摸页面任意位置时，若 BGM 未播放则尝试播放 =====
+            function handleFirstUserInteraction() {
+                if (!bgmReady || bgmAudio.paused) {
+                    tryPlayBGM();
+                }
+                // 只触发一次
+                document.removeEventListener('click', handleFirstUserInteraction);
+                document.removeEventListener('touchstart', handleFirstUserInteraction);
+                document.removeEventListener('keydown', handleFirstUserInteraction);
+                bgmUserInteracted = true;
+            }
+            document.addEventListener('click', handleFirstUserInteraction);
+            document.addEventListener('touchstart', handleFirstUserInteraction);
+            document.addEventListener('keydown', handleFirstUserInteraction);
+
+            // ===== 3. 右下角按钮点击：切换播放/暂停 =====
+            bgmControl.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleBGM();
+                // 用户已经主动点击过按钮，标记为已交互
+                if (!bgmUserInteracted) {
+                    bgmUserInteracted = true;
+                    document.removeEventListener('click', handleFirstUserInteraction);
+                    document.removeEventListener('touchstart', handleFirstUserInteraction);
+                    document.removeEventListener('keydown', handleFirstUserInteraction);
+                }
+            });
+
+            // ===== 4. 监听 BGM 播放结束（loop 不会触发，但以防万一） =====
+            bgmAudio.addEventListener('ended', () => {
+                // loop 模式下不会触发，但若 loop 被移除，则重置 UI
+                if (!bgmAudio.loop) {
+                    bgmReady = false;
+                    updateBgmUI(false);
+                }
+            });
+
+            // ===== 5. 当页面可见性变化时，若 BGM 因不明原因暂停，可尝试恢复 =====
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && bgmAudio.paused && bgmReady) {
+                    // 页面重新可见时，如果 BGM 之前是播放状态但被系统暂停了，尝试恢复
+                    bgmAudio.play().catch(() => {});
+                }
+            });
+
+            // ===== 6. 如果 BGM 文件加载失败，给出控制台提示（不影响其他功能） =====
+            bgmAudio.addEventListener('error', (e) => {
+                console.warn('⚠️ BGM 加载失败，请检查 audio/bgm.mp3 是否存在。', e);
+                // 按钮仍然可用，用户点击时会再次尝试播放
+                updateBgmUI(false);
+            });
+
+            // ===== 7. 用户也可以通过双击页面来切换（可选彩蛋，但保留） =====
+            // 不需要额外功能，避免干扰
+
+            console.log('🎶 BGM 系统已就绪 — 将自动尝试播放，右下角按钮可控制');
+            console.log('📌 如需更换 BGM，请替换 audio/bgm.mp3 文件或修改 <audio id="bgmAudio"> 的 src 属性');
+
+        })();
+    </script>
+
+</body>
+</html>
